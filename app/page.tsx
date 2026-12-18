@@ -240,7 +240,11 @@ export default function Home() {
               <li>OBA · Olimpíada Brasileira de Astronomia e Astronáutica</li>
               <li>Canguru de Matemática Brasil</li>
             </ul>
-            <div className="wins-grid">
+            <div className="wins-grid wins-feature">
+              <figure className="wins-photo">
+                <Image src="/img/medalhistas-ensino-medio.webp" alt="Estudantes medalhistas do Ensino Médio com certificados e equipe escolar na cerimônia de 2026" width={1400} height={784} sizes="(min-width: 960px) 52vw, 100vw" loading="lazy" />
+                <figcaption>Registro da cerimônia Alunos Medalhistas 2026.</figcaption>
+              </figure>
               <div className="w4">
                 <strong>1º lugar nacional em Matemática</strong>
                 <p>Reconhecimento de um aluno da 1ª/2ª série do Ensino Médio na Avaliação Nacional do COC do 3º bimestre, celebrado na cerimônia.</p>
