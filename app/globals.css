@@ -227,3 +227,13 @@ ul{margin:0;padding:0;list-style:none}
 .social-card span:nth-child(2){display:grid;flex:1;min-width:0} .social-card strong{font-family:var(--font-h);color:var(--navy);overflow-wrap:anywhere} .social-card small{color:var(--muted);font-size:14px}
 .ig-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#7a3fd1,#d6249f 55%,#f58529);flex:none}
 @media (min-width:960px){.social-grid{grid-template-columns:1.1fr .9fr;gap:56px;padding:48px}}
+
+/* Fotos da rotina escolar — campanha de matrículas */
+.routine-gallery{margin-top:42px}
+.routine-gallery h3{font-size:clamp(21px,3vw,26px);margin-bottom:18px;color:var(--navy)}
+.routine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.routine-grid img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow)}
+.routine-grid img:nth-child(-n+2),.routine-grid img:last-child{grid-column:span 2}
+.wins-grid{grid-auto-rows:auto}
+@media(min-width:640px){.routine-grid{gap:16px}.routine-grid img:nth-child(-n+2){grid-column:span 1}}
+@media(min-width:960px){.routine-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.routine-grid img{grid-column:span 2}.routine-grid img:nth-child(-n+2){grid-column:span 3}}

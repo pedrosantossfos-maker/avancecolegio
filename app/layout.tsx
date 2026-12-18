@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     siteName: "Avance Colégio e Cursos",
     title,
     description,
-    images: [{ url: "/img/hero-junior-medalhas.webp", width: 1200, height: 600, alt: "Alunos do Avance Júnior com medalhas no palco" }],
+    images: [{ url: "/img/hero-junior-rotina.webp", width: 1200, height: 800, alt: "Turma do Avance Júnior reunida no parquinho" }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/img/hero-junior-medalhas.webp"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/img/hero-junior-rotina.webp"] },
   robots: { index: true, follow: true },
   icons: { icon: "/icon.svg" },
 };
@@ -49,7 +49,7 @@ const jsonLd = {
       name: u.name,
       url: SITE_URL,
       logo: `${SITE_URL}/logo-colegio-cor.webp`,
-      image: `${SITE_URL}/img/hero-junior-medalhas.webp`,
+      image: `${SITE_URL}/img/hero-junior-rotina.webp`,
       description: u.serves,
       telephone: u.phoneIntl,
       address: {

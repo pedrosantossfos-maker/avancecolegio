@@ -82,7 +82,7 @@ export default function Home() {
               </div>
             </div>
             <figure className="hero-photo">
-              <Image src="/img/hero-junior-medalhas.webp" alt="Alunos da Educação Infantil do Avance Júnior com medalhas, ao lado da equipe, no palco da cerimônia de reconhecimento" width={1200} height={600} priority sizes="(min-width: 960px) 52vw, 100vw" />
+              <Image src="/img/hero-junior-rotina.webp" alt="Turma do Avance Júnior reunida no parquinho da escola" width={1200} height={800} priority sizes="(min-width: 960px) 52vw, 100vw" />
               <figcaption><span className="badge-15">15<small>anos</small></span> Juntos, avançamos mais!</figcaption>
             </figure>
           </div>
@@ -112,6 +112,16 @@ export default function Home() {
               <p>
                 Nosso compromisso é promover aprendizagens significativas e uma formação integral, preparando cada estudante para construir seu projeto de vida com responsabilidade, pensamento crítico, confiança e respeito ao próximo.
               </p>
+            </div>
+          </div>
+          <div className="container routine-gallery" aria-labelledby="h-rotina">
+            <h3 id="h-rotina">O dia a dia no Avance</h3>
+            <div className="routine-grid">
+              <Image src="/img/rotina-sala-aula.webp" alt="Crianças e professora em atividade na sala de aula" width={780} height={520} sizes="(min-width: 960px) 46vw, (min-width: 640px) 48vw, 100vw" loading="lazy" />
+              <Image src="/img/rotina-esportes.webp" alt="Turma de alunos reunida na quadra esportiva" width={780} height={520} sizes="(min-width: 960px) 46vw, (min-width: 640px) 48vw, 100vw" loading="lazy" />
+              <Image src="/img/rotina-convivencia.webp" alt="Alunos abraçados em roda durante atividade esportiva" width={780} height={520} sizes="(min-width: 960px) 30vw, 48vw" loading="lazy" />
+              <Image src="/img/rotina-educacao-infantil.webp" alt="Crianças brincando com brinquedos na caixa de areia" width={780} height={520} sizes="(min-width: 960px) 30vw, 48vw" loading="lazy" />
+              <Image src="/img/rotina-parquinho.webp" alt="Aluno do Avance Júnior sorrindo no parquinho" width={780} height={520} sizes="(min-width: 960px) 30vw, 100vw" loading="lazy" />
             </div>
           </div>
         </section>
@@ -193,9 +203,6 @@ export default function Home() {
               <li>Canguru de Matemática Brasil</li>
             </ul>
             <div className="wins-grid">
-              <figure className="w1"><Image src="/img/medalhistas-ensino-medio.webp" alt="Alunos medalhistas do Ensino Médio com certificados e professores no palco" width={1400} height={784} sizes="(min-width: 960px) 60vw, 100vw" loading="lazy" /></figure>
-              <figure className="w2"><Image src="/img/medalhistas-olimpiadas.webp" alt="Estudantes medalhistas em olimpíadas diante do telão Alunos Medalhistas 2026" width={1200} height={880} sizes="(min-width: 960px) 36vw, 100vw" loading="lazy" /></figure>
-              <figure className="w3"><Image src="/img/medalhistas-grupo.webp" alt="Grupo de alunos medalhistas com certificados no palco" width={1400} height={1050} sizes="(min-width: 960px) 36vw, 100vw" loading="lazy" /></figure>
               <div className="w4">
                 <strong>1º lugar nacional em Matemática</strong>
                 <p>Reconhecimento de um aluno da 1ª/2ª série do Ensino Médio na Avaliação Nacional do COC do 3º bimestre, celebrado na cerimônia.</p>
