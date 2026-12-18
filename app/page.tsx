@@ -1,6 +1,38 @@
 import Image from "next/image";
 import MobileMenu from "./MobileMenu";
-import { units, J, C, pillars, stages, faq } from "./data";
+import { SITE_URL, units, J, C, pillars, stages, faq } from "./data";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    ...units.map((u) => ({
+      "@type": "School",
+      "@id": `${SITE_URL}/#${u.slug}`,
+      name: u.name,
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo-colegio-cor.webp`,
+      ...(u.slug === "junior" ? { image: `${SITE_URL}/img/hero-junior-rotina.webp` } : {}),
+      description: u.serves,
+      telephone: u.phoneIntl,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: u.street,
+        addressLocality: "Tangará da Serra",
+        addressRegion: "MT",
+        addressCountry: "BR",
+      },
+      sameAs: [u.instagram],
+    })),
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
 
 const Arrow = () => (
   <svg className="arr" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
@@ -30,6 +62,7 @@ const PinIcon = () => (
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
 
       <header className="site-header">
@@ -67,7 +100,7 @@ export default function Home() {
                 <li>Acolhimento</li><li>Conhecimento</li><li>Protagonismo</li>
               </ul>
               <div className="actions">
-                <a className="btn btn-lime" href="#visita">Agende uma visita <Arrow /></a>
+                <a className="btn btn-lime" href="#visita">Agendar visita <Arrow /></a>
                 <a className="btn btn-ghost" href="#etapas">Conheça as etapas</a>
               </div>
             </div>
@@ -300,7 +333,7 @@ export default function Home() {
                   <h3>{u.name}</h3>
                   <p className="unit-serves">{u.serves}</p>
                   <address>
-                    {u.street}<br />{u.cityLine}
+                    {u.street}<br />Tangará da Serra, MT
                   </address>
                   <p className="unit-phone">WhatsApp {u.phone}</p>
                   <a className="unit-ig" href={u.instagram} target="_blank" rel="noopener noreferrer"><IgIcon /> {u.instagram.replace("https://www.instagram.com/", "@").replace("/", "")}</a>

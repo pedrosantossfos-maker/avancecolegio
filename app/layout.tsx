@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
-import { SITE_URL, units, faq } from "./data";
+import { SITE_URL } from "./data";
 
 const title = "Colégio Avance em Tangará da Serra | Infantil ao Ensino Médio";
 const description =
@@ -29,44 +29,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#14224a", width: "device-width", initialScale: 1 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    ...units.map((u) => ({
-      "@type": "School",
-      "@id": `${SITE_URL}/#${u.slug}`,
-      name: u.name,
-      url: SITE_URL,
-      logo: `${SITE_URL}/logo-colegio-cor.webp`,
-      ...(u.slug === "junior" ? { image: `${SITE_URL}/img/hero-junior-rotina.webp` } : {}),
-      description: u.serves,
-      telephone: u.phoneIntl,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: u.street,
-        addressLocality: "Tangará da Serra",
-        addressRegion: "MT",
-        addressCountry: "BR",
-      },
-      sameAs: [u.instagram],
-    })),
-    {
-      "@type": "FAQPage",
-      mainEntity: faq.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-  ],
-};
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
       <body>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
   );

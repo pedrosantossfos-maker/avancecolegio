@@ -357,3 +357,8 @@ html{scroll-padding-top:92px}
 .review-frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:top left;background:white}
 .review-foot{text-align:center;color:var(--muted);font-size:14px;margin:18px 0 0}
 @media(max-width:639px){.review-header{align-items:flex-start;flex-direction:column}.review-header .btn{padding:8px 15px;min-height:44px}.review-controls p{margin-left:0}.review-controls label{flex-wrap:wrap}}
+
+/* Acabamento da revisão responsiva */
+.review-controls{position:sticky;top:8px;z-index:10;box-shadow:0 6px 20px -17px #14224a}
+@media(max-width:639px){.actions .btn{gap:6px;padding:10px 8px}}
+@media(max-width:350px){.actions{flex-direction:column}.actions .btn{width:100%}.unit-actions .btn{flex:1 1 100%}}
