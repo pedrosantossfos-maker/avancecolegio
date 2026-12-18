@@ -4,7 +4,7 @@ import { useRef } from "react";
 const links = [
   ["#etapas", "Etapas de ensino"], ["#pedagogico", "Proposta pedagógica"],
   ["#conquistas", "Conquistas"], ["#cursos", "Cursos"],
-  ["#unidades", "Unidades"], ["#faq", "Dúvidas"],
+  ["#unidades", "Localização"], ["#faq", "Dúvidas"],
 ] as const;
 
 export default function MobileMenu() {

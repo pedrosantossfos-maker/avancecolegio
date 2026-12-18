@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 const sections = [
   ["inicio","Início"],["essencia","Essência"],["etapas","Etapas de ensino"],
   ["pedagogico","Proposta pedagógica"],["conquistas","Conquistas"],["cursos","Cursos"],
-  ["visita","Visita"],["redes","Redes sociais"],["unidades","Unidades"],["faq","Dúvidas"],
+  ["visita","Visita"],["redes","Redes sociais"],["unidades","Localização"],["faq","Dúvidas"],
 ] as const;
 
 export default function Review() {

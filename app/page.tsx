@@ -5,7 +5,7 @@ import { SITE_URL, units, J, C, pillars, stages, faq } from "./data";
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    ...units.map((u) => ({
+    ...[J].map((u) => ({
       "@type": "School",
       "@id": `${SITE_URL}/#${u.slug}`,
       name: u.name,
@@ -75,7 +75,7 @@ export default function Home() {
             <a href="#pedagogico">Proposta pedagógica</a>
             <a href="#conquistas">Conquistas</a>
             <a href="#cursos">Cursos</a>
-            <a href="#unidades">Unidades</a>
+            <a href="#unidades">Localização</a>
             <a href="#faq">Dúvidas</a>
           </nav>
           <a className="btn btn-primary header-cta" href="#visita">Agende uma visita</a>
@@ -177,7 +177,7 @@ export default function Home() {
                     <p>{s.hours[0]}{s.id === "medio" ? " · " + s.hours[1] : ""}</p>
                   </div>
                   <a className="btn btn-primary stage-contact" href={s.unit.wa} target="_blank" rel="noopener noreferrer">
-                    <WaIcon /> Falar com a unidade
+                    <WaIcon /> Falar com a equipe
                   </a>
                   <details className="stage-details">
                     <summary>Conheça a proposta, horários e diferenciais <span aria-hidden="true">+</span></summary>
@@ -286,7 +286,7 @@ export default function Home() {
               <p>
                 Cada etapa da vida escolar é feita de descobertas, conquistas e novas possibilidades. No Avance, caminhamos ao lado das famílias para oferecer uma educação que une conhecimento, acolhimento e formação integral.
               </p>
-              <p className="visit-note">Escolha a unidade da etapa de interesse e fale direto com a equipe pelo WhatsApp.</p>
+              <p className="visit-note">Escolha a etapa de interesse e fale direto com a equipe pelo WhatsApp.</p>
               <figure className="visit-photo"><Image src="/img/rotina-parquinho.webp" alt="Aluno do Avance Júnior sorrindo no parquinho" width={780} height={520} sizes="(min-width: 960px) 38vw, 100vw" loading="lazy" /><figcaption>Acolhimento e alegria no Avance Júnior.</figcaption></figure>
             </div>
             <div className="visit-cards">
@@ -324,22 +324,24 @@ export default function Home() {
         {/* UNIDADES */}
         <section className="section units" id="unidades" aria-labelledby="h-unid">
           <div className="container">
-            <p className="eyebrow">Onde estamos</p>
-            <h2 id="h-unid">Duas unidades em <span>Tangará da Serra.</span></h2>
+            <p className="eyebrow">Localização e atendimento</p>
+            <h2 id="h-unid">Encontre o Avance em <span>Tangará da Serra.</span></h2>
             <div className="unit-grid">
               {units.map((u) => (
                 <article className="unit" id={u.slug} key={u.slug}>
                   <Image src={u.slug === "junior" ? "/selo-junior.webp" : "/selo-colegio.webp"} alt="" width={120} height={120} loading="lazy" />
                   <h3>{u.name}</h3>
                   <p className="unit-serves">{u.serves}</p>
-                  <address>
-                    {u.street}<br />Tangará da Serra, MT
-                  </address>
+                  {u.slug === "junior" ? (
+                    <address>{u.street}<br />Tangará da Serra, MT</address>
+                  ) : (
+                    <p className="unit-serves">Atendimento para informações e agendamento de visitas.</p>
+                  )}
                   <p className="unit-phone">WhatsApp {u.phone}</p>
                   <a className="unit-ig" href={u.instagram} target="_blank" rel="noopener noreferrer"><IgIcon /> {u.instagram.replace("https://www.instagram.com/", "@").replace("/", "")}</a>
                   <div className="unit-actions">
                     <a className="btn btn-primary" href={u.wa} target="_blank" rel="noopener noreferrer"><WaIcon /> Conversar</a>
-                    <a className="btn btn-outline" href={u.maps} target="_blank" rel="noopener noreferrer"><PinIcon /> Ver no mapa</a>
+                    {u.slug === "junior" && <a className="btn btn-outline" href={u.maps} target="_blank" rel="noopener noreferrer"><PinIcon /> Ver no mapa</a>}
                   </div>
                 </article>
               ))}
@@ -388,7 +390,7 @@ export default function Home() {
           </div>
           <div>
             <h3>{C.name}</h3>
-            <p>{C.street}<br />Tangará da Serra, MT</p>
+            <p>Atendimento e informações</p>
             <a href={C.wa} target="_blank" rel="noopener noreferrer"><WaIcon /> {C.phone}</a>
             <a href={C.instagram} target="_blank" rel="noopener noreferrer"><IgIcon /> @avancecolegioecursos</a>
           </div>

@@ -22,13 +22,10 @@ export const units = [
     slug: "colegio",
     name: "Avance Colégio e Cursos",
     serves: "Ensino Fundamental II (6º ao 9º ano), Ensino Médio e Cursos",
-    street: "Av. Brasil, 2514, Jardim Monte Líbano",
-    cityLine: "Jardim Monte Líbano · Tangará da Serra, MT",
     phone: "(65) 98458-8286",
     phoneIntl: "+55 65 98458-8286",
     wa: wa("5565984588286", "Olá! Gostaria de conhecer o Avance Colégio e Cursos e agendar uma visita."),
     waRematricula: wa("5565984588286", "Olá! Gostaria de informações sobre as Rematrículas 2027 do Avance Colégio e Cursos."),
-    maps: "https://www.google.com/maps/search/?api=1&query=Avance+Colegio+e+Cursos+Av+Brasil+2514+Tangara+da+Serra",
     instagram: "https://www.instagram.com/avancecolegioecursos/",
   },
 ] as const;
@@ -166,7 +163,7 @@ export const stages: Stage[] = [
 export const faq = [
   {
     q: "Quais etapas de ensino o Avance oferece em Tangará da Serra?",
-    a: "O Avance atende da Educação Infantil (G1 ao G5) ao Ensino Médio. O Avance Júnior recebe a Educação Infantil e o Ensino Fundamental I (1º ao 5º ano); o Avance Colégio e Cursos recebe o Ensino Fundamental II (6º ao 9º ano), o Ensino Médio e os Cursos.",
+    a: "O Avance atende da Educação Infantil (G1 ao G5) ao Ensino Médio. Para informações sobre a Educação Infantil e o Ensino Fundamental I (1º ao 5º ano), fale com o Avance Júnior. Para o Ensino Fundamental II (6º ao 9º ano), Ensino Médio e cursos, fale com o Avance Colégio e Cursos.",
   },
   {
     q: "Qual é o sistema de ensino utilizado?",
@@ -190,10 +187,10 @@ export const faq = [
   },
   {
     q: "Como agendar uma visita ou saber sobre as Rematrículas 2027?",
-    a: "Chame a unidade da etapa de interesse pelo WhatsApp: Avance Júnior (65) 99953-1762 ou Avance Colégio e Cursos (65) 98458-8286. A equipe informa os critérios de matrícula vigentes e agenda a visita.",
+    a: "Fale com a equipe da etapa de interesse pelo WhatsApp: Avance Júnior (65) 99953-1762 ou Avance Colégio e Cursos (65) 98458-8286. A equipe informa os critérios de matrícula vigentes e agenda a visita.",
   },
   {
-    q: "Onde ficam as unidades do Avance?",
-    a: "O Avance Júnior fica na Rua 28 B, 368 S, Jardim Cidade Alta, e o Avance Colégio e Cursos na Av. Brasil, 2514, Jardim Monte Líbano, ambos em Tangará da Serra, MT.",
+    q: "Qual é o endereço do Avance?",
+    a: "O endereço divulgado pelo Avance é Rua 28 B, 368 S, Jardim Cidade Alta, em Tangará da Serra, MT. Para informações sobre visitas e atendimento, entre em contato pelo WhatsApp.",
   },
 ];
