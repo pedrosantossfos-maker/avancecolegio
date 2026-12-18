@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MobileMenu from "./MobileMenu";
 import { units, J, C, pillars, stages, faq } from "./data";
 
 const Arrow = () => (
@@ -45,18 +46,7 @@ export default function Home() {
             <a href="#faq">Dúvidas</a>
           </nav>
           <a className="btn btn-primary header-cta" href="#visita">Agende uma visita</a>
-          <details className="menu">
-            <summary aria-label="Abrir menu"><span /><span /><span /></summary>
-            <nav aria-label="Menu móvel">
-              <a href="#etapas">Etapas de ensino</a>
-              <a href="#pedagogico">Proposta pedagógica</a>
-              <a href="#conquistas">Conquistas</a>
-              <a href="#cursos">Cursos</a>
-              <a href="#unidades">Unidades</a>
-              <a href="#faq">Dúvidas</a>
-              <a className="btn btn-primary" href="#visita">Agende uma visita</a>
-            </nav>
-          </details>
+          <MobileMenu />
         </div>
       </header>
 
@@ -67,7 +57,7 @@ export default function Home() {
             <div className="hero-copy">
               <p className="pill"><span className="dot" /> Rematrículas 2027 · Tangará da Serra, MT</p>
               <h1 id="h1">
-                <span className="h1-kw">Colégio em Tangará da Serra</span>
+                <span className="h1-kw">Colégio Avance em Tangará da Serra</span>
                 Aqui, seu filho é <em>feliz.</em>
               </h1>
               <p className="lead">
@@ -120,8 +110,6 @@ export default function Home() {
               <Image src="/img/rotina-sala-aula.webp" alt="Crianças e professora em atividade na sala de aula" width={780} height={520} sizes="(min-width: 960px) 46vw, (min-width: 640px) 48vw, 100vw" loading="lazy" />
               <Image src="/img/rotina-esportes.webp" alt="Turma de alunos reunida na quadra esportiva" width={780} height={520} sizes="(min-width: 960px) 46vw, (min-width: 640px) 48vw, 100vw" loading="lazy" />
               <Image src="/img/rotina-convivencia.webp" alt="Alunos abraçados em roda durante atividade esportiva" width={780} height={520} sizes="(min-width: 960px) 30vw, 48vw" loading="lazy" />
-              <Image src="/img/rotina-educacao-infantil.webp" alt="Crianças brincando com brinquedos na caixa de areia" width={780} height={520} sizes="(min-width: 960px) 30vw, 48vw" loading="lazy" />
-              <Image src="/img/rotina-parquinho.webp" alt="Aluno do Avance Júnior sorrindo no parquinho" width={780} height={520} sizes="(min-width: 960px) 30vw, 100vw" loading="lazy" />
             </div>
           </div>
         </section>
@@ -129,34 +117,52 @@ export default function Home() {
         {/* ETAPAS */}
         <section className="section stages" id="etapas" aria-labelledby="h-etapas">
           <div className="container">
-            <p className="eyebrow">Educação Infantil ao Ensino Médio</p>
-            <h2 id="h-etapas">No Avance, cada etapa é uma oportunidade de <span>descobrir, aprender e ir além.</span></h2>
+            <div className="stages-intro">
+              <div>
+                <p className="eyebrow">Etapas de ensino</p>
+                <h2 id="h-etapas">Da Educação Infantil ao <span>Ensino Médio.</span></h2>
+                <p className="stage-intro-text">Em Tangará da Serra, cada etapa é uma oportunidade de descobrir, aprender e ir além. Encontre a etapa do seu filho e conheça a rotina de ensino.</p>
+              </div>
+              <figure className="stage-photo">
+                <Image src="/img/rotina-educacao-infantil.webp" alt="Crianças brincando na caixa de areia do Avance Júnior" width={780} height={520} sizes="(min-width: 960px) 30vw, 100vw" loading="lazy" />
+                <figcaption>Momentos de descoberta no Avance Júnior.</figcaption>
+              </figure>
+            </div>
             <nav className="chips" aria-label="Ir para a etapa">
               {stages.map((s) => (<a key={s.id} href={`#${s.id}`}>{s.tag.split("·")[1]?.trim() ?? s.tag}</a>))}
             </nav>
             <div className="stage-list">
-              {stages.map((s, i) => (
+              {stages.map((s) => (
                 <article className="stage" id={s.id} key={s.id} aria-labelledby={`t-${s.id}`}>
                   <div className="stage-head">
-                    <span className="stage-n">{String(i + 1).padStart(2, "0")}</span>
                     <p className="stage-tag">{s.tag}</p>
-                    <h3 id={`t-${s.id}`}>{s.title}</h3>
+                    <h3 id={`t-${s.id}`}>{s.id === "g1" ? "Berçário" : s.id === "infantil" ? "Educação Infantil" : s.id === "fund1" ? "Ensino Fundamental I" : s.id === "fund2" ? "Ensino Fundamental II" : "Ensino Médio"}</h3>
                     <p className="stage-tagline">{s.tagline}</p>
                   </div>
-                  <div className="stage-body">
-                    {s.text.map((p) => (<p key={p}>{p}</p>))}
-                    <p className="stage-closing">{s.closing}</p>
-                    {s.note && <p className="stage-note">{s.note}</p>}
+                  <div className="stage-overview">
+                    <p className="stage-location">{s.unit.name}</p>
+                    <p>{s.hours[0]}{s.id === "medio" ? " · " + s.hours[1] : ""}</p>
                   </div>
-                  <div className="stage-info">
-                    <h4>Horário</h4>
-                    <ul>{s.hours.map((h) => (<li key={h}>{h}</li>))}</ul>
-                    <h4>Atividades e diferenciais</h4>
-                    <ul className="ticks">{s.extras.map((e) => (<li key={e}>{e}</li>))}</ul>
-                    <a className="btn btn-primary" href={s.unit.wa} target="_blank" rel="noopener noreferrer">
-                      <WaIcon /> Falar com o {s.unit.name}
-                    </a>
-                  </div>
+                  <a className="btn btn-primary stage-contact" href={s.unit.wa} target="_blank" rel="noopener noreferrer">
+                    <WaIcon /> Falar com a unidade
+                  </a>
+                  <details className="stage-details">
+                    <summary>Conheça a proposta, horários e diferenciais <span aria-hidden="true">+</span></summary>
+                    <div className="stage-expanded">
+                      <div className="stage-body">
+                        {s.id !== "g1" && <h4>{s.title}</h4>}
+                        {s.text.map((p) => (<p key={p}>{p}</p>))}
+                        <p className="stage-closing">{s.closing}</p>
+                        {s.note && <p className="stage-note">{s.note}</p>}
+                      </div>
+                      <div className="stage-info">
+                        <h4>Horário</h4>
+                        <ul>{s.hours.map((h) => (<li key={h}>{h}</li>))}</ul>
+                        <h4>Atividades e diferenciais</h4>
+                        <ul className="ticks">{s.extras.map((e) => (<li key={e}>{e}</li>))}</ul>
+                      </div>
+                    </div>
+                  </details>
                 </article>
               ))}
             </div>
@@ -176,9 +182,8 @@ export default function Home() {
               </p>
             </div>
             <ul className="pillars">
-              {pillars.map((p, i) => (
+              {pillars.map((p) => (
                 <li key={p.t}>
-                  <span className="pn">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{p.t}</h3>
                   <p>{p.d}</p>
                 </li>
@@ -249,6 +254,7 @@ export default function Home() {
                 Cada etapa da vida escolar é feita de descobertas, conquistas e novas possibilidades. No Avance, caminhamos ao lado das famílias para oferecer uma educação que une conhecimento, acolhimento e formação integral.
               </p>
               <p className="visit-note">Escolha a unidade da etapa de interesse e fale direto com a equipe pelo WhatsApp.</p>
+              <figure className="visit-photo"><Image src="/img/rotina-parquinho.webp" alt="Aluno do Avance Júnior sorrindo no parquinho" width={780} height={520} sizes="(min-width: 960px) 38vw, 100vw" loading="lazy" /><figcaption>Acolhimento e alegria no Avance Júnior.</figcaption></figure>
             </div>
             <div className="visit-cards">
               {units.map((u) => (
@@ -286,10 +292,10 @@ export default function Home() {
         <section className="section units" id="unidades" aria-labelledby="h-unid">
           <div className="container">
             <p className="eyebrow">Onde estamos</p>
-            <h2 id="h-unid">Duas unidades, <span>uma jornada.</span></h2>
+            <h2 id="h-unid">Duas unidades em <span>Tangará da Serra.</span></h2>
             <div className="unit-grid">
               {units.map((u) => (
-                <article className="unit" key={u.slug}>
+                <article className="unit" id={u.slug} key={u.slug}>
                   <Image src={u.slug === "junior" ? "/selo-junior.webp" : "/selo-colegio.webp"} alt="" width={120} height={120} loading="lazy" />
                   <h3>{u.name}</h3>
                   <p className="unit-serves">{u.serves}</p>
@@ -313,7 +319,7 @@ export default function Home() {
           <div className="container faq-grid">
             <div>
               <p className="eyebrow">Perguntas frequentes</p>
-              <h2 id="h-faq">Tire suas dúvidas sobre o <span>Avance.</span></h2>
+              <h2 id="h-faq">Tire suas dúvidas sobre o <span>Colégio Avance.</span></h2>
               <p>Não achou o que procurava? Chame a equipe no WhatsApp.</p>
             </div>
             <div className="faq-list">

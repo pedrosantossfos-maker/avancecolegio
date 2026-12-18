@@ -1,6 +1,6 @@
 // Fonte dos dados: código original do projeto (endereços, WhatsApps) e Catálogo Rematrículas 2027.
 // Troque NEXT_PUBLIC_SITE_URL no build quando o domínio definitivo estiver no ar.
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://avance-colegio-e-cursos.pedrosantos-sfos.chatgpt.site";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://avancecolegio.vercel.app";
 
 const wa = (n: string, msg: string) => `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
 

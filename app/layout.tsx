@@ -4,7 +4,7 @@ import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import { SITE_URL, units, faq } from "./data";
 
-const title = "Colégio em Tangará da Serra | Educação Infantil ao Ensino Médio | Avance";
+const title = "Colégio Avance em Tangará da Serra | Infantil ao Ensino Médio";
 const description =
   "Colégio Avance em Tangará da Serra (MT): Educação Infantil, Ensino Fundamental e Ensino Médio com Sistema COC, ensino bilíngue e robótica. Rematrículas 2027 abertas. Agende sua visita.";
 
@@ -13,17 +13,6 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/" },
-  keywords: [
-    "colégio em Tangará da Serra",
-    "escola em Tangará da Serra",
-    "Avance Colégio e Cursos",
-    "Avance Júnior",
-    "Educação Infantil Tangará da Serra",
-    "Ensino Médio Tangará da Serra",
-    "escola bilíngue Tangará da Serra",
-    "Sistema COC",
-    "rematrículas 2027",
-  ],
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -49,7 +38,7 @@ const jsonLd = {
       name: u.name,
       url: SITE_URL,
       logo: `${SITE_URL}/logo-colegio-cor.webp`,
-      image: `${SITE_URL}/img/hero-junior-rotina.webp`,
+      ...(u.slug === "junior" ? { image: `${SITE_URL}/img/hero-junior-rotina.webp` } : {}),
       description: u.serves,
       telephone: u.phoneIntl,
       address: {
